@@ -1,5 +1,5 @@
 const rangeItems = [[13, 19], [21, 29], [31, 39], [41, 49], [51, 59], [61, 69], [71, 79], [81, 89], [91, 99]]
-  .map(([low, high], index) => ({ low, high, selected: index < 3, custom: false }));
+  .map(([low, high]) => ({ low, high, selected: low === 21 && high === 29, custom: false }));
 const rangesDiv = document.getElementById("ranges");
 const rangeSummary = document.getElementById("rangeSummary");
 const rangeError = document.getElementById("rangeError");
