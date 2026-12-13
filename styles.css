@@ -7,7 +7,6 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .hidden { display:none !important; }
 .container { width:min(92%,700px); margin:0 auto; padding:18px 0 32px; }
 .page-header { display:flex; align-items:center; gap:10px; min-height:46px; margin-bottom:10px; }
-.brand-icon { width:42px; height:42px; flex:0 0 42px; object-fit:contain; }
 .page-header h1 { margin:0; font-size:24px; font-weight:700; letter-spacing:-.03em; }
 .app-tabs,.tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px; margin:0 0 12px; border:1px solid var(--line); border-radius:12px; background:#171717; }
 .app-tab,.tab-btn { min-height:42px; padding:8px; border-radius:8px; background:transparent; color:var(--muted); font-size:15px; }
@@ -82,7 +81,6 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   body { height:100vh; height:100dvh; min-height:0; background:#101010; }
   .container { display:flex; flex-direction:column; gap:6px; width:100%; max-width:none; height:100%; min-height:0; margin:0; padding:max(5px,env(safe-area-inset-top)) 10px max(6px,env(safe-area-inset-bottom)); overflow:hidden; }
   .page-header { flex:0 0 40px; min-height:40px; margin:0; gap:8px; }
-  .brand-icon { width:32px; height:32px; flex-basis:32px; }
   .page-header h1 { font-size:20px; }
   .app-tabs { flex:0 0 38px; margin:0; padding:3px; }
   .app-tab { min-height:32px; padding:4px; font-size:14px; }
