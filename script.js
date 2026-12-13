@@ -78,19 +78,23 @@ function makeTrainer(questionEl, answerEl, feedbackEl, factsEl, stats, startButt
     if (Number(answerEl.value) === a * b) {
       correct++; streak++; totalTime += elapsed;
       feedbackEl.textContent = "ถูกต้อง ✓";
-      const questionPanel = questionEl.closest(".question-panel");
-      questionPanel.classList.remove("correct-flash");
-      void questionPanel.offsetWidth;
-      questionPanel.classList.add("correct-flash");
+      showAnswerFlash("correct");
       factsEl.innerHTML = `<div>${a * b} ÷ ${a} = ${b}</div><div>${a * b} ÷ ${b} = ${a}</div>`;
       feedbackEl.style.color = "";
     } else {
       streak = 0; wrongQueue.push({ a, b }); factsEl.innerHTML = "";
       feedbackEl.textContent = `คำตอบ ${a * b}`;
       feedbackEl.style.color = "#ff8585";
+      showAnswerFlash("wrong");
     }
     updateStats(); waiting = true;
     feedbackTimer = setTimeout(() => { feedbackEl.textContent = ""; waiting = false; nextQuestion(); }, 800);
+  }
+  function showAnswerFlash(result) {
+    const questionPanel = questionEl.closest(".question-panel");
+    questionPanel.classList.remove("correct-flash", "wrong-flash");
+    void questionPanel.offsetWidth;
+    questionPanel.classList.add(`${result}-flash`);
   }
   startButton.addEventListener("click", () => {
     clearTimeout(feedbackTimer); total = correct = streak = totalTime = 0; wrongQueue = [];
