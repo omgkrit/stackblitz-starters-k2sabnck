@@ -6,7 +6,8 @@ button,input { font:inherit; }
 button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 .hidden { display:none !important; }
 .container { width:min(92%,700px); margin:0 auto; padding:18px 0 32px; }
-.page-header { display:flex; align-items:center; min-height:38px; margin-bottom:10px; }
+.page-header { display:flex; align-items:center; gap:10px; min-height:46px; margin-bottom:10px; }
+.profile-avatar { width:46px; height:52px; flex:0 0 46px; border:2px solid #579be5; border-radius:12px; object-fit:cover; box-shadow:0 0 0 2px #579be533; }
 .page-header h1 { margin:0; font-size:24px; font-weight:700; letter-spacing:-.03em; }
 .app-tabs,.tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px; margin:0 0 12px; border:1px solid var(--line); border-radius:12px; background:#171717; }
 .app-tab,.tab-btn { min-height:42px; padding:8px; border-radius:8px; background:transparent; color:var(--muted); font-size:15px; }
@@ -20,17 +21,28 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .multiplier-setting { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:42px; padding:7px 10px; border:1px solid var(--line); border-radius:10px; background:#171717; color:var(--muted); font-weight:600; }
 .input-pair { display:flex; align-items:center; gap:7px; font-size:13px; }
 .controls input,.table-label input { width:58px; min-height:38px; padding:6px 8px; border:1px solid #484848; border-radius:8px; background:#111; color:var(--text); font-size:16px; text-align:center; }
-.range-heading { margin:10px 0 5px; color:var(--muted); font-size:13px; font-weight:700; }
-#ranges { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-#ranges label { display:flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:5px; border:1px solid var(--line); border-radius:9px; background:#252525; color:var(--text); font-size:14px; cursor:pointer; }
-#ranges input { width:16px; height:16px; min-height:0; margin:0; accent-color:var(--blue); }
+.range-picker { position:relative; margin-top:7px; }
+.range-picker summary { display:flex; align-items:center; justify-content:space-between; min-height:34px; padding:5px 9px; border:1px solid var(--line); border-radius:9px; background:#171717; color:var(--text); font-size:13px; font-weight:700; cursor:pointer; list-style:none; }
+.range-picker summary::-webkit-details-marker { display:none; }
+.range-picker summary::after { content:"▾"; margin-left:8px; color:var(--muted); }
+.range-picker[open] summary::after { content:"▴"; }
+#rangeSummary { margin-left:auto; color:var(--muted); font-size:12px; font-weight:500; }
+.range-picker-content { position:absolute; z-index:5; top:calc(100% + 5px); left:0; width:100%; max-height:min(42vh,320px); overflow:auto; padding:9px; border:1px solid #484848; border-radius:11px; background:#1b1b1b; box-shadow:0 12px 24px #0009; }
+#ranges { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+#ranges label { display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; min-height:34px; padding:4px; border:1px solid var(--line); border-radius:8px; background:#252525; color:var(--text); font-size:13px; cursor:pointer; }
+#ranges input { width:15px; height:15px; flex:0 0 15px; min-height:0; margin:0; accent-color:var(--blue); }
+.custom-range-row { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+.custom-range-row input { width:54px !important; min-height:34px !important; padding:4px !important; font-size:16px !important; }
+#addRangeBtn { width:36px; min-height:34px; background:var(--blue); color:white; font-size:20px; line-height:1; }
+#rangeError { min-height:0; color:#ff8585; font-size:12px; text-align:center; }
 .training-area { display:flex; flex-direction:column; align-items:stretch; gap:10px; margin-top:12px; }
 #startBtn,#tableStartBtn { width:100%; min-height:50px; padding:10px; background:var(--blue); color:white; font-size:18px; }
 .question-panel { padding:8px 12px; border:1px solid var(--line); border-radius:14px; background:var(--panel); text-align:center; }
 #question,#tableQuestion { margin:8px 0; font-size:clamp(48px,10vw,64px); font-weight:800; line-height:1.1; letter-spacing:.02em; }
 .question-ready-th { display:block; margin-top:4px; color:var(--muted); font-size:13px; font-weight:500; letter-spacing:0; }
-#feedback,#tableFeedback { min-height:20px; color:#ff7777; font-size:16px; font-weight:700; }
-#divisionFacts,#tableDivisionFacts { min-height:0; margin:0 0 4px; color:#8fd3ff; font-size:16px; line-height:1.35; }
+#feedback,#tableFeedback { min-height:20px; color:#48d889; font-size:16px; font-weight:700; }
+#divisionFacts,#tableDivisionFacts { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 12px; width:100%; min-width:0; min-height:0; margin:0 0 4px; color:#8fd3ff; font-size:14px; line-height:1.3; overflow-wrap:anywhere; }
+#divisionFacts>div,#tableDivisionFacts>div { min-width:0; max-width:100%; overflow-wrap:anywhere; }
 .answer-panel { padding:0; }
 #answer,#tableAnswer { display:block; width:100%; height:62px; padding:8px 12px; border:1px solid #484848; border-radius:12px; outline:0; background:var(--raised); color:white; font-size:34px; font-weight:700; text-align:center; }
 #answer::placeholder,#tableAnswer::placeholder { color:#818181; font-size:24px; font-weight:500; }
@@ -69,7 +81,8 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   html,body { width:100%; height:100%; overflow:hidden; overscroll-behavior:none; }
   body { height:100vh; height:100dvh; min-height:0; background:#101010; }
   .container { display:flex; flex-direction:column; gap:6px; width:100%; max-width:none; height:100%; min-height:0; margin:0; padding:max(5px,env(safe-area-inset-top)) 10px max(6px,env(safe-area-inset-bottom)); overflow:hidden; }
-  .page-header { flex:0 0 30px; min-height:30px; margin:0; }
+  .page-header { flex:0 0 40px; min-height:40px; margin:0; gap:8px; }
+  .profile-avatar { width:32px; height:38px; flex-basis:32px; border-width:1.5px; border-radius:9px; }
   .page-header h1 { font-size:20px; }
   .app-tabs { flex:0 0 38px; margin:0; padding:3px; }
   .app-tab { min-height:32px; padding:4px; font-size:14px; }
@@ -80,17 +93,22 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   .multiplier-setting { min-height:34px; padding:4px 7px; font-size:13px; }
   .input-pair { gap:5px; font-size:12px; }
   .controls input { width:48px; min-height:30px; padding:3px; font-size:16px; }
-  .range-heading { margin:6px 0 4px; font-size:12px; }
+  .range-picker { margin-top:5px; }
+  .range-picker summary { min-height:30px; padding:4px 7px; font-size:12px; }
+  .range-picker-content { max-height:min(42dvh,320px); padding:7px; }
   #ranges { gap:4px; }
-  #ranges label { min-height:30px; padding:3px; gap:4px; border-radius:7px; font-size:12px; }
-  #ranges input { width:14px; height:14px; }
+  #ranges label { min-height:31px; padding:3px; gap:4px; border-radius:7px; font-size:12px; }
+  #ranges input { width:14px; height:14px; flex-basis:14px; }
+  .custom-range-row { gap:4px; margin-top:6px; padding-top:6px; font-size:11px; }
+  .custom-range-row input { width:48px !important; min-height:30px !important; }
+  #addRangeBtn { width:34px; min-height:30px; }
   .training-area { flex:1 1 auto; gap:5px; min-height:0; margin:0; overflow:hidden; }
   #startBtn,#tableStartBtn { flex:0 0 40px; min-height:40px; padding:6px; border-radius:10px; font-size:16px; }
   .question-panel { display:flex; flex:0 1 86px; flex-direction:column; justify-content:center; min-height:66px; padding:4px 8px; border-radius:11px; }
   #question,#tableQuestion { margin:2px 0; font-size:clamp(38px,10vw,48px); line-height:1.02; }
   .question-ready-th { margin-top:3px; font-size:11px; }
   #feedback,#tableFeedback { min-height:16px; font-size:13px; }
-  #divisionFacts,#tableDivisionFacts { margin:0; font-size:12px; line-height:1.2; }
+  #divisionFacts,#tableDivisionFacts { gap:2px 8px; margin:0; font-size:clamp(10px,3vw,12px); line-height:1.2; }
   .answer-panel { flex:0 0 48px; min-height:48px; }
   #answer,#tableAnswer { height:48px; padding:4px 8px; border-radius:10px; font-size:27px; }
   #answer::placeholder,#tableAnswer::placeholder { font-size:18px; }

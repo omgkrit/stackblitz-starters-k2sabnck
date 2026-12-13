@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Micro Facts Trainer</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=7">
 
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="a-math-icon-512.png">
@@ -19,6 +19,7 @@
 <div class="container">
 
   <header class="page-header">
+    <img class="profile-avatar" src="profile-face.jpg" alt="">
     <h1>Micro Facts</h1>
   </header>
 
@@ -43,8 +44,23 @@
       </span>
     </label>
 
-    <div class="range-heading"><span>ชุดเลข</span></div>
-    <div id="ranges"></div>
+    <details class="range-picker">
+      <summary>
+        <span>ช่วงตัวเลข</span>
+        <span id="rangeSummary">เลือกอยู่ 3 ช่วง</span>
+      </summary>
+      <div class="range-picker-content">
+        <div id="ranges"></div>
+        <div class="custom-range-row">
+          <span>เพิ่มช่วง</span>
+          <input id="customRangeMin" type="number" inputmode="numeric" min="1" max="999" value="10" aria-label="เริ่มช่วงตัวเลข">
+          <span>ถึง</span>
+          <input id="customRangeMax" type="number" inputmode="numeric" min="1" max="999" value="12" aria-label="จบช่วงตัวเลข">
+          <button id="addRangeBtn" type="button" aria-label="เพิ่มช่วง">+</button>
+        </div>
+        <div id="rangeError" aria-live="polite"></div>
+      </div>
+    </details>
 
   </div>
 
@@ -138,7 +154,7 @@
 
 </div>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 
 </body>
 </html>

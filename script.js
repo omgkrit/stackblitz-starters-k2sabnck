@@ -1,10 +1,49 @@
-const ranges = [[13, 19], [21, 29], [31, 39], [41, 49], [51, 59], [61, 69], [71, 79], [81, 89], [91, 99]];
+const rangeItems = [[13, 19], [21, 29], [31, 39], [41, 49], [51, 59], [61, 69], [71, 79], [81, 89], [91, 99]]
+  .map(([low, high], index) => ({ low, high, selected: index < 3, custom: false }));
 const rangesDiv = document.getElementById("ranges");
+const rangeSummary = document.getElementById("rangeSummary");
+const rangeError = document.getElementById("rangeError");
 
-ranges.forEach(([low, high], index) => {
-  const label = document.createElement("label");
-  label.innerHTML = `<input type="checkbox" class="range" ${index < 3 ? "checked" : ""}> ${low}-${high}`;
-  rangesDiv.appendChild(label);
+function updateRangeSummary() {
+  const selectedCount = rangeItems.filter(range => range.selected).length;
+  rangeSummary.textContent = `เลือกอยู่ ${selectedCount} ช่วง`;
+}
+
+function renderRangeOptions() {
+  rangesDiv.replaceChildren();
+  rangeItems.forEach(range => {
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "range";
+    checkbox.checked = range.selected;
+    checkbox.dataset.low = range.low;
+    checkbox.dataset.high = range.high;
+    checkbox.addEventListener("change", () => {
+      range.selected = checkbox.checked;
+      updateRangeSummary();
+    });
+    label.append(checkbox, document.createTextNode(`${range.low}–${range.high}`));
+    if (range.custom) label.classList.add("custom-range");
+    rangesDiv.appendChild(label);
+  });
+  updateRangeSummary();
+}
+renderRangeOptions();
+
+document.getElementById("addRangeBtn").addEventListener("click", () => {
+  let low = Number(document.getElementById("customRangeMin").value);
+  let high = Number(document.getElementById("customRangeMax").value);
+  if (!Number.isInteger(low) || !Number.isInteger(high) || low < 1 || high < 1 || low > 999 || high > 999) {
+    rangeError.textContent = "ใส่เลขช่วง 1–999";
+    return;
+  }
+  if (low > high) [low, high] = [high, low];
+  const existing = rangeItems.find(range => range.low === low && range.high === high);
+  if (existing) existing.selected = true;
+  else rangeItems.push({ low, high, selected: true, custom: true });
+  rangeError.textContent = "";
+  renderRangeOptions();
 });
 
 function randomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
@@ -69,7 +108,8 @@ const mainTrainer = makeTrainer(
   { accuracy: document.getElementById("accuracy"), average: document.getElementById("average"), streak: document.getElementById("streak") },
   document.getElementById("startBtn"),
   () => {
-    const selected = [...document.querySelectorAll(".range")].flatMap((input, i) => input.checked ? [ranges[i]] : []);
+    const selected = [...document.querySelectorAll(".range:checked")]
+      .map(input => [Number(input.dataset.low), Number(input.dataset.high)]);
     let min = Number(document.getElementById("minMultiplier").value);
     let max = Number(document.getElementById("maxMultiplier").value);
     if (!selected.length || !Number.isInteger(min) || !Number.isInteger(max) || min < 1 || max < 1) return null;
