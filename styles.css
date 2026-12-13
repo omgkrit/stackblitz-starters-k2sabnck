@@ -156,11 +156,11 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 @media (max-width:760px) {
   .theme-toggle { display:grid; place-items:center; width:36px; height:34px; min-height:34px; margin-left:auto; border:1px solid #ffffff20; border-radius:11px; background:#ffffff0a; color:#f7d56a; font-size:23px; line-height:1; }
   .light-bulb { display:block; position:fixed; z-index:8; top:max(7px,env(safe-area-inset-top)); left:50%; width:38px; height:48px; transform:translateX(-50%) scale(.72); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .6s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility 0s linear .65s; }
-  .light-bulb .bulb-rays,.light-bulb .bulb-base { fill:none; stroke:#ffe58a; stroke-width:3; stroke-linecap:round; opacity:.85; }
+  .light-bulb .bulb-cord,.light-bulb .bulb-rays,.light-bulb .bulb-base { fill:none; stroke:#ffe58a; stroke-width:3; stroke-linecap:round; opacity:.85; }
   .light-bulb .bulb-glass { fill:#ffe58a; stroke:#fff4c6; stroke-width:2; }
   :root[data-theme="light"] .light-bulb { opacity:1; visibility:visible; transform:translateX(-50%) scale(1); filter:drop-shadow(0 0 9px #ffd64e) drop-shadow(0 0 28px #ffc433aa); transition:opacity .6s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility 0s; }
-  :root[data-theme="light"] { color-scheme:light; --bg:#f1f4f8; --panel:#ffffff; --raised:#f7f9fc; --line:#d5deea; --text:#172334; --muted:#586a80; --blue:#2878d0; }
-  :root[data-theme="light"] body { background:#f1f4f8; color:var(--text); }
+  .container,.controls,.question-panel,.app-tabs,.tabs,.multiplier-setting,.range-picker summary,.range-picker-content,#ranges label,#answer,#tableAnswer,.num-btn,.stats>div,.row,.theme-toggle { transition:background-color .65s ease,color .65s ease,border-color .65s ease,box-shadow .65s ease; }`r`n  :root[data-theme="light"] { color-scheme:light; --bg:#f1f4f8; --panel:#ffffff; --raised:#f7f9fc; --line:#d5deea; --text:#172334; --muted:#586a80; --blue:#2878d0; }
+  :root[data-theme="light"] body { background:radial-gradient(ellipse at 50% -16%,#fff 0,transparent 48%),#f1f4f8; color:var(--text); }
   :root[data-theme="light"] .app-tabs,:root[data-theme="light"] .tabs { background:#e6ebf2; border-color:#d3dce8; }
   :root[data-theme="light"] .app-tab,:root[data-theme="light"] .tab-btn { color:#526277; }
   :root[data-theme="light"] .app-tab.active,:root[data-theme="light"] .tab-btn.active { color:#fff; }
@@ -175,3 +175,4 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   :root[data-theme="light"] .enter-btn { background:linear-gradient(#2eae70,#188653); color:#fff; border-bottom-color:#11633d; }
   :root[data-theme="light"] .theme-toggle { border-color:#d4deea; background:#fff; color:#31455e; }
 }
+
