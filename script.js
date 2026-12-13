@@ -217,4 +217,5 @@ themeToggle.addEventListener("click", () => {
   }
   themeToggle.setAttribute("aria-pressed", String(light));
   themeToggle.setAttribute("aria-label", light ? "เปิดโหมดมืด" : "เปิดโหมดสว่าง");
+  themeToggle.textContent = light ? "☾" : "☼";
 });

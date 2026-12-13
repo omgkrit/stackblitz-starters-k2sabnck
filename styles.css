@@ -155,7 +155,8 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .sun-window,.theme-toggle { display:none; }
 @media (max-width:760px) {
   .theme-toggle { display:grid; place-items:center; width:36px; height:34px; min-height:34px; margin-left:auto; border:1px solid #ffffff20; border-radius:11px; background:#ffffff0a; color:#f7d56a; font-size:23px; line-height:1; }
-  .theme-toggle svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .sun-window { display:none !important; }
+  .theme-toggle svg { display:none; }
   .theme-moon-icon { display:none; }
   :root[data-theme="light"] .theme-sun-icon { display:none; }
   :root[data-theme="light"] .theme-moon-icon { display:block; }
