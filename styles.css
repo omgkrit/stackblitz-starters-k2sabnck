@@ -54,7 +54,7 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .enter-btn { background:linear-gradient(#25a965,#147441); border-bottom-color:#0b4d2a; }
 .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:4px 0 0; color:var(--muted); font-size:12px; }
 .stats>div { padding:5px 9px; border:1px solid var(--line); border-radius:999px; background:var(--panel); }
-.table-controls { margin-bottom:10px; }
+.table-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); align-items:center; gap:4px 10px; margin-bottom:10px; }
 .table-label { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:6px 0; color:var(--muted); font-size:14px; font-weight:600; }
 .table-view-tabs { margin:0 0 10px; }
 #tableListView { min-height:0; }
@@ -116,10 +116,10 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   .num-btn { height:auto; min-height:48px; border-radius:10px; font-size:25px; }
   .stats { flex:0 0 25px; gap:4px; margin:0; font-size:11px; }
   .stats>div { padding:3px 7px; font-size:11px; }
-  .table-controls { margin:0; }
+  .table-controls { grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr); gap:2px 8px; margin:0; padding:7px; }
   .table-controls .section-heading { display:none; }
-  .table-label { gap:5px; margin:4px 0; font-size:12px; }
-  .table-label input { width:48px; min-height:30px; padding:3px; font-size:16px; }
+  .table-label { gap:4px; margin:2px 0; font-size:11px; white-space:nowrap; }
+  .table-label input { width:42px; min-height:30px; padding:3px; font-size:16px; }
   .table-view-tabs { flex:0 0 36px; margin:0; padding:2px; }
   .table-view-tabs .tab-btn { min-height:30px; padding:4px; font-size:13px; }
   #tableListView { flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
