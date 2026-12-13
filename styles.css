@@ -165,14 +165,18 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   :root[data-theme="light"] .toggle-sun-icon { display:none; }
   :root[data-theme="light"] .toggle-moon-icon { display:block; }
   .sun-window { display:none !important; }
-  #multiplySettings { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:6px; padding:7px; }
-  #multiplySettings .multiplier-setting { justify-content:center; min-width:0; min-height:30px; gap:5px; padding:4px 5px; font-size:12px; white-space:nowrap; }
-  #multiplySettings .input-pair { gap:3px; font-size:12px; }
-  #multiplySettings .input-pair input { width:40px; min-height:28px; padding:2px; font-size:16px; }
+  #multiplySettings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:8px; padding:8px; }
+  #multiplySettings .multiplier-setting { justify-content:space-between; min-width:0; min-height:42px; gap:4px; padding:6px 8px; border:1px solid #ffffff18; border-radius:10px; background:#171717; font-size:12px; white-space:nowrap; }
+  #multiplySettings .input-pair { gap:4px; font-size:12px; }
+  #multiplySettings .input-pair input { width:38px; min-height:30px; padding:2px; border-radius:7px; font-size:16px; }
   #multiplySettings .range-dash { color:var(--muted); }
   #multiplySettings .range-picker { min-width:0; margin:0; }
-  #multiplySettings .range-picker summary { min-height:30px; gap:4px; padding:4px 6px; font-size:11px; }
-  #multiplySettings #rangeSummary { font-size:10px; }
+  #multiplySettings .range-picker summary { min-height:42px; gap:3px; padding:6px 8px; border-radius:10px; background:#171717; font-size:12px; }
+  #multiplySettings #rangeSummary { font-size:11px; }
+  #ranges label:has(input:checked) { border-color:#4b91df; background:#173553; color:#f4f8ff; box-shadow:inset 0 0 0 1px #4b91df55; }
+  #ranges label:has(input:checked) input { accent-color:#67aaff; }
+  :root[data-theme="light"] #multiplySettings .multiplier-setting,:root[data-theme="light"] #multiplySettings .range-picker summary { border-color:#d5deea; background:#f8fafd; color:#26374c; }
+  :root[data-theme="light"] #ranges label:has(input:checked) { border-color:#347fc9; background:#e2efff; color:#174f84; box-shadow:inset 0 0 0 1px #347fc933; }
   .theme-moon-icon { display:none; }
   :root[data-theme="light"] .theme-sun-icon { display:none; }
   :root[data-theme="light"] .theme-moon-icon { display:block; }
