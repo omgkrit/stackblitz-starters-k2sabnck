@@ -204,3 +204,12 @@ showTable.addEventListener("click", () => showAppPage("table"));
 showTableList.addEventListener("click", () => showTableTab(false));
 showTablePractice.addEventListener("click", () => showTableTab(true));
 if (location.hash === "#table") showAppPage("table", false);
+
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.addEventListener("click", () => {
+  const light = document.documentElement.dataset.theme !== "light";
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+  themeToggle.setAttribute("aria-pressed", String(light));
+  themeToggle.setAttribute("aria-label", light ? "เปิดโหมดมืด" : "เปิดโหมดสว่าง");
+  themeToggle.textContent = light ? "☾" : "☼";
+});
