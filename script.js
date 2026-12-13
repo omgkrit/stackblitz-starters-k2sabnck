@@ -1,19 +1,11 @@
 const ranges = [[13, 19], [21, 29], [31, 39], [41, 49], [51, 59], [61, 69], [71, 79], [81, 89], [91, 99]];
 const rangesDiv = document.getElementById("ranges");
-const rangeSummary = document.getElementById("rangeSummary");
 
 ranges.forEach(([low, high], index) => {
   const label = document.createElement("label");
   label.innerHTML = `<input type="checkbox" class="range" ${index < 3 ? "checked" : ""}> ${low}-${high}`;
   rangesDiv.appendChild(label);
 });
-
-function updateRangeSummary() {
-  const count = document.querySelectorAll(".range:checked").length;
-  rangeSummary.textContent = count ? `เลือกแล้ว ${count} ชุด` : "เลือกอย่างน้อย 1 ชุด";
-}
-rangesDiv.addEventListener("change", updateRangeSummary);
-updateRangeSummary();
 
 function randomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
