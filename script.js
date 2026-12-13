@@ -78,6 +78,10 @@ function makeTrainer(questionEl, answerEl, feedbackEl, factsEl, stats, startButt
     if (Number(answerEl.value) === a * b) {
       correct++; streak++; totalTime += elapsed;
       feedbackEl.textContent = "ถูกต้อง ✓";
+      const questionPanel = questionEl.closest(".question-panel");
+      questionPanel.classList.remove("correct-flash");
+      void questionPanel.offsetWidth;
+      questionPanel.classList.add("correct-flash");
       factsEl.innerHTML = `<div>${a * b} ÷ ${a} = ${b}</div><div>${a * b} ÷ ${b} = ${a}</div>`;
       feedbackEl.style.color = "";
     } else {
