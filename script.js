@@ -166,3 +166,40 @@ document.querySelectorAll(".num-btn").forEach(button => button.addEventListener(
 }));
 answer.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitAnswer(); } });
 
+// Switch between the trainer and multiplication table without leaving this page.
+const trainingPageView = document.getElementById("trainingPageView");
+const tablePageView = document.getElementById("tablePageView");
+const showTrainingButton = document.getElementById("showTraining");
+const showTableButton = document.getElementById("showTable");
+function showPage(page, updateHash = true) {
+  const showTable = page === "table";
+  trainingPageView.classList.toggle("hidden", showTable);
+  tablePageView.classList.toggle("hidden", !showTable);
+  showTrainingButton.classList.toggle("active", !showTable);
+  showTableButton.classList.toggle("active", showTable);
+  if (updateHash) history.replaceState(null, "", showTable ? "#table" : "#practice");
+  if (showTable) renderTable();
+}
+showTrainingButton.addEventListener("click", () => showPage("practice"));
+showTableButton.addEventListener("click", () => showPage("table"));
+
+const tableNum = document.getElementById("tableNum");
+const fromNum = document.getElementById("fromNum");
+const toNum = document.getElementById("toNum");
+const tableResult = document.getElementById("result");
+function renderTable() {
+  let n = Number(tableNum.value), from = Number(fromNum.value), to = Number(toNum.value);
+  if (![n, from, to].every(Number.isInteger) || n < 1 || n > 99 || from < 1 || to < 1 || from > 100 || to > 100) {
+    tableResult.innerHTML = '<div class="msg">ใส่แม่ 1–99 และช่วงตัวคูณ 1–100</div>';
+    return;
+  }
+  if (from > to) [from, to] = [to, from];
+  tableResult.innerHTML = Array.from({ length: to - from + 1 }, (_, index) => {
+    const i = from + index;
+    return `<div class="row"><span class="expr">${n} × ${i}</span><span class="eq">=</span><span class="ans">${n * i}</span></div>`;
+  }).join("");
+}
+[tableNum, fromNum, toNum].forEach(input => input.addEventListener("input", renderTable));
+renderTable();
+if (location.hash === "#table") showPage("table", false);
+

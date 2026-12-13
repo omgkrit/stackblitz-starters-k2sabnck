@@ -612,6 +612,30 @@ button { min-height: 44px; }
 @media (max-width: 600px) {
   .theme-toggle { width: 44px; min-width: 44px; height: 44px; }
 }
+
+.app-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 16px 0 18px;
+  padding: 5px;
+  border: 1px solid #354457;
+  border-radius: 14px;
+  background: #141d27;
+}
+.app-tab {
+  min-height: 46px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+}
+.app-tab.active { background: linear-gradient(145deg,#3987e8,#276dcc); color: white; }
+.table-controls { margin-bottom: 18px; }
+.table-controls .table-label { margin: 10px 0; }
+:root[data-theme="light"] .app-tabs { border-color: #d8e1eb; background: #e9eff6; }
+:root[data-theme="light"] .app-tab { color: #52647a; }
+:root[data-theme="light"] .app-tab.active { background: linear-gradient(145deg,#3987e8,#276dcc); color: #fff; }
 @media (max-width: 760px) {
   :root[data-theme="light"] .question-panel #question { border-color: transparent; background: transparent; }
 }

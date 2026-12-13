@@ -22,12 +22,17 @@
       <p class="page-intro">ฝึกโจทย์ทีละข้อ ตอบด้วยแป้นตัวเลข แล้วติดตามความแม่นยำของคุณ</p>
     </div>
     <nav class="header-links">
-      <a href="table.html" class="nav-btn">📖 ดูสูตรคูณ</a>
       <a href="engine.html" class="nav-btn">🧩 A-Math Engine</a>
       <button class="theme-toggle" type="button" aria-label="เปลี่ยนเป็นธีมสว่าง" title="ธีมสว่าง">☀️</button>
     </nav>
   </header>
 
+  <nav class="app-tabs" aria-label="หน้าหลัก">
+    <button id="showTraining" class="app-tab active" type="button">ฝึกคูณ</button>
+    <button id="showTable" class="app-tab" type="button">สูตรคูณ</button>
+  </nav>
+
+  <section id="trainingPageView">
   <section class="mode-picker" aria-label="เลือกโหมดฝึก">
     <button class="mode-card active" data-mode="multiply">
       <span class="mode-card-title">คูณให้ไว</span>
@@ -123,6 +128,25 @@
       <div id="average">Average: 0.00 s</div>
       <div id="streak">Streak: 0</div>
     </div>
+  </section>
+  </section>
+
+  <section id="tablePageView" class="hidden" aria-label="ตารางสูตรคูณ">
+    <div class="controls table-controls">
+      <div class="section-heading">
+        <h2>ตั้งค่าตาราง</h2>
+        <p>เลือกแม่สูตรคูณและช่วงที่ต้องการดู</p>
+      </div>
+      <label class="table-label">แม่
+        <input id="tableNum" type="number" inputmode="numeric" value="7" aria-label="แม่สูตรคูณ">
+      </label>
+      <label class="table-label">ตัวคูณ จาก
+        <input id="fromNum" type="number" inputmode="numeric" value="1" aria-label="ตัวคูณเริ่มต้น">
+        ถึง
+        <input id="toNum" type="number" inputmode="numeric" value="12" aria-label="ตัวคูณสิ้นสุด">
+      </label>
+    </div>
+    <div id="result"></div>
   </section>
 
 </div>
