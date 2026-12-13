@@ -156,12 +156,23 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 @media (max-width:760px) {
   .theme-toggle { display:grid; place-items:center; width:36px; height:34px; min-height:34px; margin-left:auto; border:1px solid #ffffff20; border-radius:11px; background:#ffffff0a; color:#f7d56a; font-size:22px; line-height:1; }
   .theme-toggle.showing-sun { font-size:22px; }
+  .theme-toggle svg.toggle-sun-icon { display:block !important; width:24px; height:24px; }
+  .theme-toggle .toggle-moon-icon { display:none; }
+  :root[data-theme="light"] .theme-toggle svg.toggle-sun-icon { display:none !important; }
+  :root[data-theme="light"] .theme-toggle .toggle-moon-icon { display:block; font-size:23px; line-height:1; }
   .toggle-sun-icon { display:block; width:25px; height:25px; filter:drop-shadow(0 1px 2px #f7d56a44); }
   .toggle-moon-icon { display:none; color:currentColor; font-size:23px; line-height:1; }
   :root[data-theme="light"] .toggle-sun-icon { display:none; }
   :root[data-theme="light"] .toggle-moon-icon { display:block; }
   .sun-window { display:none !important; }
-  .theme-toggle svg { display:none; }
+  #multiplySettings { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:6px; padding:7px; }
+  #multiplySettings .multiplier-setting { justify-content:center; min-width:0; min-height:30px; gap:5px; padding:4px 5px; font-size:12px; white-space:nowrap; }
+  #multiplySettings .input-pair { gap:3px; font-size:12px; }
+  #multiplySettings .input-pair input { width:40px; min-height:28px; padding:2px; font-size:16px; }
+  #multiplySettings .range-dash { color:var(--muted); }
+  #multiplySettings .range-picker { min-width:0; margin:0; }
+  #multiplySettings .range-picker summary { min-height:30px; gap:4px; padding:4px 6px; font-size:11px; }
+  #multiplySettings #rangeSummary { font-size:10px; }
   .theme-moon-icon { display:none; }
   :root[data-theme="light"] .theme-sun-icon { display:none; }
   :root[data-theme="light"] .theme-moon-icon { display:block; }
