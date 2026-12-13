@@ -64,7 +64,7 @@ function makeTrainer(questionEl, answerEl, feedbackEl, factsEl, stats, startButt
     if (wrongQueue.length && Math.random() < .3) ({ a, b } = wrongQueue.shift());
     else {
       const pair = getPair();
-      if (!pair) { active = false; startButton.textContent = "เริ่มฝึก"; questionEl.textContent = "ตรวจการตั้งค่าอีกครั้ง"; return; }
+      if (!pair) { active = false; startButton.textContent = "Start"; questionEl.textContent = "ตรวจการตั้งค่าอีกครั้ง"; return; }
       ({ a, b } = pair);
     }
     questionEl.textContent = `${a} × ${b}`;
@@ -77,13 +77,13 @@ function makeTrainer(questionEl, answerEl, feedbackEl, factsEl, stats, startButt
     total++;
     if (Number(answerEl.value) === a * b) {
       correct++; streak++; totalTime += elapsed;
-      feedbackEl.textContent = "ถูกต้อง ✓";
+      feedbackEl.textContent = "Correct ✓";
       showAnswerFlash("correct");
       factsEl.innerHTML = `<div>${a * b} ÷ ${a} = ${b}</div><div>${a * b} ÷ ${b} = ${a}</div>`;
       feedbackEl.style.color = "";
     } else {
       streak = 0; wrongQueue.push({ a, b }); factsEl.innerHTML = "";
-      feedbackEl.textContent = `คำตอบ ${a * b}`;
+      feedbackEl.textContent = `Answer: ${a * b}`;
       feedbackEl.style.color = "#ff8585";
       showAnswerFlash("wrong");
     }
@@ -99,7 +99,7 @@ function makeTrainer(questionEl, answerEl, feedbackEl, factsEl, stats, startButt
   startButton.addEventListener("click", () => {
     clearTimeout(feedbackTimer); total = correct = streak = totalTime = 0; wrongQueue = [];
     active = true; waiting = false; feedbackEl.textContent = ""; factsEl.innerHTML = "";
-    startButton.textContent = "เริ่มใหม่"; updateStats(); nextQuestion();
+    startButton.textContent = "Restart"; updateStats(); nextQuestion();
   });
   return { submit, append(key) {
     if (!active || waiting) return;

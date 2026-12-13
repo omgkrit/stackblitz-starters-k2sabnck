@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Micro Facts Trainer</title>
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="a-math-icon-512.png">
@@ -38,8 +38,8 @@
   </svg>
 
   <nav class="app-tabs" aria-label="หน้าหลัก">
-    <button id="showTraining" class="app-tab active" type="button">ฝึก</button>
-    <button id="showTable" class="app-tab" type="button">สูตรคูณ</button>
+    <button id="showTraining" class="app-tab active" type="button">Practice</button>
+    <button id="showTable" class="app-tab" type="button">Times Tables</button>
   </nav>
 
   <section id="trainingPageView">
@@ -75,7 +75,7 @@
   </div>
 
   <section class="training-area" aria-label="พื้นที่ฝึก">
-    <button id="startBtn">เริ่มฝึก</button>
+    <button id="startBtn">Start</button>
 
     <div class="question-panel">
       <div id="question">Ready?</div>
@@ -88,7 +88,7 @@
         id="answer"
         type="number"
         inputmode="none"
-        placeholder="คำตอบ"
+        placeholder="Answer"
         autocomplete="off"
       >
     </div>
@@ -134,20 +134,20 @@
       </label>
     </div>
     <nav class="tabs table-view-tabs" aria-label="เลือกดูหรือฝึกสูตรคูณ">
-      <button id="showTableList" class="tab-btn active" type="button">ดูตาราง</button>
-      <button id="showTablePractice" class="tab-btn" type="button">ฝึก</button>
+      <button id="showTableList" class="tab-btn active" type="button">View Table</button>
+      <button id="showTablePractice" class="tab-btn" type="button">Practice</button>
     </nav>
     <section id="tableListView"><div id="result"></div></section>
     <section id="tablePracticeView" class="hidden">
       <div class="training-area table-training-area">
-        <button id="tableStartBtn">เริ่มฝึก</button>
+        <button id="tableStartBtn">Start</button>
         <div class="question-panel">
           <div id="tableQuestion">Ready?</div>
           <div id="tableFeedback"></div>
           <div id="tableDivisionFacts"></div>
         </div>
         <div class="answer-panel">
-          <input id="tableAnswer" type="text" inputmode="none" placeholder="คำตอบ" autocomplete="off">
+          <input id="tableAnswer" type="text" inputmode="none" placeholder="Answer" autocomplete="off">
         </div>
         <div id="tableNumpad" class="numpad">
           <button class="num-btn" data-key="1">1</button><button class="num-btn" data-key="2">2</button><button class="num-btn" data-key="3">3</button>
