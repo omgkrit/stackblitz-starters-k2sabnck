@@ -122,7 +122,10 @@ const mainTrainer = makeTrainer(
 );
 
 function bindKeypad(container, trainer, input) {
-  container.querySelectorAll(".num-btn").forEach(button => button.addEventListener("click", () => trainer.append(button.dataset.key)));
+  container.querySelectorAll(".num-btn").forEach(button => {
+    button.type = "button";
+    button.addEventListener("click", () => trainer.append(button.dataset.key));
+  });
   input.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); trainer.submit(); } });
 }
 bindKeypad(document.getElementById("numpad"), mainTrainer, mainAnswer);

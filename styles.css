@@ -3,7 +3,7 @@
 html { min-height:100%; background:var(--bg); }
 body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; line-height:1.35; }
 button,input { font:inherit; }
-button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .hidden { display:none !important; }
 .container { width:min(92%,700px); margin:0 auto; padding:18px 0 32px; }
 .page-header { display:flex; align-items:center; gap:10px; min-height:46px; margin-bottom:10px; }
@@ -49,7 +49,7 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 #answer:focus,#tableAnswer:focus { border-color:#579be5; box-shadow:0 0 0 2px #2878d055; }
 #numpad,.numpad { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; max-width:420px; margin:0 auto; }
 .num-btn { display:grid; place-items:center; width:100%; height:76px; border:1px solid #424242; border-bottom:4px solid #181818; border-radius:12px; background:linear-gradient(#383838,#252525); box-shadow:0 3px 7px #0005; color:white; font-size:29px; user-select:none; }
-.num-btn:active { transform:translateY(2px); }
+.num-btn:active { transform:scale(.97); filter:brightness(1.18); }
 .delete-btn { background:linear-gradient(#a83d3d,#752626); border-bottom-color:#501818; }
 .enter-btn { background:linear-gradient(#25a965,#147441); border-bottom-color:#0b4d2a; }
 .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:4px 0 0; color:var(--muted); font-size:12px; }
@@ -113,7 +113,7 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   #answer,#tableAnswer { height:60px; padding:4px 8px; border-radius:10px; font-size:34px; }
   #answer::placeholder,#tableAnswer::placeholder { font-size:21px; }
   #numpad,.numpad { flex:1 1 190px; grid-template-rows:repeat(4,minmax(42px,1fr)); gap:6px; width:min(100%,390px); min-height:174px; margin:0 auto; }
-  .num-btn { height:auto; min-height:42px; border-radius:10px; font-size:25px; }
+  .num-btn { height:auto; min-height:48px; border-radius:10px; font-size:25px; }
   .stats { flex:0 0 25px; gap:4px; margin:0; font-size:11px; }
   .stats>div { padding:3px 7px; font-size:11px; }
   .table-controls { margin:0; }
