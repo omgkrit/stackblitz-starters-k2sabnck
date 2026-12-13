@@ -209,6 +209,12 @@ const themeToggle = document.getElementById("themeToggle");
 themeToggle.addEventListener("click", () => {
   const light = document.documentElement.dataset.theme !== "light";
   document.documentElement.dataset.theme = light ? "light" : "dark";
+  if (light) {
+    document.documentElement.dataset.bulb = "on";
+  } else {
+    document.documentElement.dataset.bulb = "cooling";
+    setTimeout(() => { delete document.documentElement.dataset.bulb; }, 520);
+  }
   themeToggle.setAttribute("aria-pressed", String(light));
   themeToggle.setAttribute("aria-label", light ? "เปิดโหมดมืด" : "เปิดโหมดสว่าง");
   themeToggle.textContent = light ? "☾" : "☼";

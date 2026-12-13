@@ -155,11 +155,14 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .light-bulb,.theme-toggle { display:none; }
 @media (max-width:760px) {
   .theme-toggle { display:grid; place-items:center; width:36px; height:34px; min-height:34px; margin-left:auto; border:1px solid #ffffff20; border-radius:11px; background:#ffffff0a; color:#f7d56a; font-size:23px; line-height:1; }
-  .light-bulb { display:block; position:fixed; z-index:8; top:max(3px,calc((env(safe-area-inset-top) - 30px)/2)); left:50%; width:27px; height:30px; transform:translateX(-50%) scale(.72); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .6s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility 0s linear .65s; }
+  .light-bulb { display:block; position:fixed; z-index:8; top:0; left:50%; width:25px; height:27px; transform:translateX(-50%) scale(.72); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s linear .6s; }
   .light-bulb .bulb-cord,.light-bulb .bulb-rays,.light-bulb .bulb-base { fill:none; stroke:#ffe58a; stroke-width:3; stroke-linecap:round; opacity:.85; }
   .light-bulb .bulb-glass { fill:url(#glassGlow); stroke:#fff9df; stroke-width:2; }
+  .light-bulb .bulb-filament { fill:none; stroke:#fff7cd; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .45s ease; }
   .light-bulb .bulb-base { fill:url(#metalBase); stroke:#8391a1; stroke-width:1; }
   :root[data-theme="light"] .light-bulb { opacity:1; visibility:visible; transform:translateX(-50%) scale(1); filter:drop-shadow(0 0 9px #ffd64e) drop-shadow(0 0 28px #ffc433aa); transition:opacity .6s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility 0s; }
+  :root[data-theme="light"] .light-bulb .bulb-filament { opacity:1; }
+  :root[data-theme="dark"][data-bulb="cooling"] .light-bulb { opacity:1; visibility:visible; transform:translateX(-50%) scale(1); transition:opacity .55s ease,transform .55s ease,visibility 0s; }
   .container,.controls,.question-panel,.app-tabs,.tabs,.multiplier-setting,.range-picker summary,.range-picker-content,#ranges label,#answer,#tableAnswer,.num-btn,.stats>div,.row,.theme-toggle { transition:background-color .65s ease,color .65s ease,border-color .65s ease,box-shadow .65s ease; }
   :root[data-theme="light"] { color-scheme:light; --bg:#f1f4f8; --panel:#ffffff; --raised:#f7f9fc; --line:#d5deea; --text:#172334; --muted:#586a80; --blue:#2878d0; }
   :root[data-theme="light"] .page-header h1,:root[data-theme="light"] .section-heading h2 { color:#172334; }
