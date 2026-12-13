@@ -152,25 +152,17 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .engine-answer-entry input { min-width:0; min-height:48px; padding:9px; border:1px solid var(--line); border-radius:9px; background:#111; color:white; }
 .primary-action { min-height:44px; padding:9px 14px; background:var(--blue); color:white; }
 
-.light-bulb,.theme-toggle { display:none; }
+..sun-window,.theme-toggle { display:none; }
 @media (max-width:760px) {
   .theme-toggle { display:grid; place-items:center; width:36px; height:34px; min-height:34px; margin-left:auto; border:1px solid #ffffff20; border-radius:11px; background:#ffffff0a; color:#f7d56a; font-size:23px; line-height:1; }
-  .light-bulb { display:block; position:fixed; z-index:8; top:0; left:50%; width:25px; height:27px; transform:translateX(-50%) scale(.72); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s linear .6s; }
-  .light-bulb .bulb-cord,.light-bulb .bulb-rays,.light-bulb .bulb-base { fill:none; stroke:#ffe58a; stroke-width:3; stroke-linecap:round; opacity:.85; }
-  .light-bulb .bulb-glass { fill:#dce3ec; stroke:#f7fafc; stroke-width:2; transition:fill .55s ease; }
-  .light-bulb .bulb-light { fill:url(#glassGlow); opacity:0; transition:opacity .5s ease; }
-  .light-bulb .bulb-filament { fill:none; stroke:#fff7cd; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .45s ease; }
-  .light-bulb .bulb-base { fill:url(#metalBase); stroke:#8391a1; stroke-width:1; }
-  :root[data-theme="light"] .light-bulb { opacity:1; visibility:visible; transform:translateX(-50%) scale(1); filter:drop-shadow(0 0 9px #ffd64e) drop-shadow(0 0 28px #ffc433aa); transition:opacity .6s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility 0s; }
-  :root[data-theme="light"] .light-bulb .bulb-filament { opacity:1; }
-  :root[data-theme="light"] .light-bulb .bulb-glass { fill:#fff3bd; }
-  :root[data-theme="light"] .light-bulb .bulb-light { opacity:1; }
-  :root[data-theme="dark"][data-bulb="cooling"] .light-bulb { opacity:1; visibility:visible; transform:translateX(-50%) scale(1); transition:opacity .55s ease,transform .55s ease,visibility 0s; }
-  :root[data-theme="dark"][data-bulb="cooling"] .light-bulb .bulb-light { opacity:0; }
+  .sun-window { display:block; position:fixed; z-index:8; top:0; left:50%; width:80px; height:25px; overflow:hidden; transform:translateX(-50%); pointer-events:none; }
+  .sun-mark { display:block; width:80px; height:48px; transform:translateY(-29px); opacity:0; transition:transform .58s cubic-bezier(.2,.8,.2,1),opacity .42s ease; filter:drop-shadow(0 2px 7px #f0a52c55); }
+  .sun-rays { fill:none; stroke:#ffc64d; stroke-width:2.5; stroke-linecap:round; }
+  :root[data-theme="light"] .sun-mark { transform:translateY(0); opacity:1; }
+  @media (prefers-reduced-motion:reduce) { .sun-mark { transition:none; } }
   .container,.controls,.question-panel,.app-tabs,.tabs,.multiplier-setting,.range-picker summary,.range-picker-content,#ranges label,#answer,#tableAnswer,.num-btn,.stats>div,.row,.theme-toggle { transition:background-color .65s ease,color .65s ease,border-color .65s ease,box-shadow .65s ease; }
   :root[data-theme="light"] { color-scheme:light; --bg:#f1f4f8; --panel:#ffffff; --raised:#f7f9fc; --line:#d5deea; --text:#172334; --muted:#586a80; --blue:#2878d0; }
-  :root[data-theme="light"] .page-header h1,:root[data-theme="light"] .section-heading h2 { color:#172334; }
-  :root[data-theme="light"] #question,:root[data-theme="light"] #tableQuestion { color:#172334; }
+  :root[data-theme="light"] .page-header h1,:root[data-theme="light"] .section-heading h2,:root[data-theme="light"] #question,:root[data-theme="light"] #tableQuestion { color:#172334; }
   :root[data-theme="light"] body { background:radial-gradient(ellipse at 50% -16%,#fff 0,transparent 48%),#f1f4f8; color:var(--text); }
   :root[data-theme="light"] .app-tabs,:root[data-theme="light"] .tabs { background:#e6ebf2; border-color:#d3dce8; }
   :root[data-theme="light"] .app-tab,:root[data-theme="light"] .tab-btn { color:#526277; }
@@ -186,4 +178,3 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   :root[data-theme="light"] .enter-btn { background:linear-gradient(#2eae70,#188653); color:#fff; border-bottom-color:#11633d; }
   :root[data-theme="light"] .theme-toggle { border-color:#d4deea; background:#fff; color:#31455e; }
 }
-
