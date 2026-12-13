@@ -7,6 +7,7 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .hidden { display:none !important; }
 .container { width:min(92%,700px); margin:0 auto; padding:18px 0 32px; }
 .page-header { display:flex; align-items:center; gap:10px; min-height:46px; margin-bottom:10px; }
+.brand-bolt { width:20px; height:28px; flex:0 0 20px; filter:drop-shadow(0 2px 5px #ffc83d55); }
 .page-header h1 { margin:0; font-size:24px; font-weight:700; letter-spacing:-.03em; }
 .app-tabs,.tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px; margin:0 0 12px; border:1px solid var(--line); border-radius:12px; background:#171717; }
 .app-tab,.tab-btn { min-height:42px; padding:8px; border-radius:8px; background:transparent; color:var(--muted); font-size:15px; }
@@ -82,6 +83,7 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   .container { display:flex; flex-direction:column; gap:6px; width:100%; max-width:none; height:100%; min-height:0; margin:0; padding:max(5px,env(safe-area-inset-top)) 10px max(6px,env(safe-area-inset-bottom)); overflow:hidden; }
   .page-header { flex:0 0 40px; min-height:40px; margin:0; gap:8px; }
   .page-header h1 { font-size:20px; }
+  .brand-bolt { width:16px; height:23px; flex-basis:16px; }
   .app-tabs { flex:0 0 38px; margin:0; padding:3px; }
   .app-tab { min-height:32px; padding:4px; font-size:14px; }
   #trainingPageView:not(.hidden),#tablePageView:not(.hidden) { display:flex; flex:1 1 auto; flex-direction:column; gap:6px; min-height:0; overflow:hidden; }
