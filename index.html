@@ -1,9 +1,9 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Micro Facts Trainer</title>
   <link rel="stylesheet" href="styles.css">
 
@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" href="a-math-icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Micro Facts">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 
@@ -33,21 +34,6 @@
   </nav>
 
   <section id="trainingPageView">
-  <section class="mode-picker" aria-label="เลือกโหมดฝึก">
-    <button class="mode-card active" data-mode="multiply">
-      <span class="mode-card-title">คูณให้ไว</span>
-      <span class="mode-card-note">ฝึกจำคำตอบจากโจทย์คูณ</span>
-    </button>
-    <button class="mode-card" data-mode="factors">
-      <span class="mode-card-title">หาคู่ตัวประกอบ</span>
-      <span class="mode-card-note">เห็นผลคูณ แล้วเติมเลข 2 ตัว</span>
-    </button>
-    <button class="mode-card" data-mode="review">
-      <span class="mode-card-title">ทบทวนข้อคูณที่พลาด</span>
-      <span class="mode-card-note" id="reviewSummary">จำข้อที่ตอบผิดไว้ฝึกซ้ำ</span>
-    </button>
-  </section>
-  
   <div class="controls" id="multiplySettings">
     <div class="section-heading">
       <h2>เลือกโจทย์ที่จะฝึก</h2>
@@ -69,17 +55,6 @@
 
   </div>
 
-  <div class="controls mode-settings hidden" id="advancedSettings">
-    <label class="multiplier-setting">
-      <span>ระดับโจทย์</span>
-      <select id="challengeLevel" aria-label="เลือกระดับโจทย์">
-        <option value="easy">ง่าย · 2 หลัก × 1 หลัก</option>
-        <option value="medium" selected>กลาง · 2 หลัก × 2 หลัก</option>
-        <option value="hard">ยาก · 3 หลัก × 2 หลัก</option>
-      </select>
-    </label>
-  </div>
-
   <section class="training-area" aria-label="พื้นที่ฝึก">
     <button id="startBtn">เริ่มฝึก</button>
 
@@ -98,11 +73,6 @@
         placeholder="คำตอบ"
         autocomplete="off"
       >
-      <div id="factorAnswers" class="factor-answers hidden" aria-label="ใส่คู่ตัวประกอบ">
-        <button class="factor-slot selected" data-slot="0" aria-label="ตัวประกอบตัวที่หนึ่ง">—</button>
-        <span>×</span>
-        <button class="factor-slot" data-slot="1" aria-label="ตัวประกอบตัวที่สอง">—</button>
-      </div>
     </div>
 
     <div id="numpad">
@@ -146,12 +116,39 @@
         <input id="toNum" type="number" inputmode="numeric" value="12" aria-label="ตัวคูณสิ้นสุด">
       </label>
     </div>
-    <div id="result"></div>
+    <nav class="tabs table-view-tabs" aria-label="เลือกดูหรือฝึกสูตรคูณ">
+      <button id="showTableList" class="tab-btn active" type="button">ดูตาราง</button>
+      <button id="showTablePractice" class="tab-btn" type="button">ฝึกกดคิดเลข</button>
+    </nav>
+    <section id="tableListView"><div id="result"></div></section>
+    <section id="tablePracticeView" class="hidden">
+      <div class="training-area table-training-area">
+        <button id="tableStartBtn">เริ่มฝึก</button>
+        <div class="question-panel">
+          <div id="tableQuestion">Ready?<span class="question-ready-th">เริ่มฝึกเพื่อรับโจทย์</span></div>
+          <div id="tableFeedback"></div>
+          <div id="tableDivisionFacts"></div>
+        </div>
+        <div class="answer-panel">
+          <p class="keypad-hint">แตะตัวเลข แล้วกด ↵ เพื่อส่งคำตอบ</p>
+          <input id="tableAnswer" type="text" inputmode="none" placeholder="คำตอบ" autocomplete="off">
+        </div>
+        <div id="tableNumpad" class="numpad">
+          <button class="num-btn" data-key="1">1</button><button class="num-btn" data-key="2">2</button><button class="num-btn" data-key="3">3</button>
+          <button class="num-btn" data-key="4">4</button><button class="num-btn" data-key="5">5</button><button class="num-btn" data-key="6">6</button>
+          <button class="num-btn" data-key="7">7</button><button class="num-btn" data-key="8">8</button><button class="num-btn" data-key="9">9</button>
+          <button class="num-btn delete-btn" data-key="backspace" aria-label="ลบตัวเลข">⌫</button><button class="num-btn" data-key="0">0</button><button class="num-btn enter-btn" data-key="enter" aria-label="ส่งคำตอบ">↵</button>
+        </div>
+        <div class="stats">
+          <div id="tableAccuracy">Accuracy: 0%</div><div id="tableAverage">Average: 0.00 s</div><div id="tableStreak">Streak: 0</div>
+        </div>
+      </div>
+    </section>
   </section>
 
 </div>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 <script src="theme.js"></script>
 
 </body>

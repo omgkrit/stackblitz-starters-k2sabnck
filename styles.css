@@ -613,6 +613,38 @@ button { min-height: 44px; }
   .theme-toggle { width: 44px; min-width: 44px; height: 44px; }
 }
 
+/* Keep Safari's installed-home-screen scrolling smooth and safe-area aware. */
+body { background-attachment: scroll !important; min-height: 100vh; }
+@supports (min-height: 100svh) { body { min-height: 100svh; } }
+.container { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+button, input, select { touch-action: manipulation; }
+#tableQuestion {
+  margin: 28px 0 14px; padding: 24px 16px; border: 1px solid var(--line);
+  border-radius: 18px; background: linear-gradient(145deg,#1b2633,#151e29);
+  color: var(--text); font-size: clamp(48px,10vw,64px); font-weight: 700; text-align: center;
+}
+#tableFeedback { min-height: 30px; margin: 10px; text-align: center; font-size: 20px; font-weight: 700; }
+#tableDivisionFacts { min-height: 64px; margin: 0 0 12px; color: #8fd3ff; text-align: center; font-size: 22px; line-height: 1.4; }
+#tableAnswer { display: block; width: 100%; min-height: 62px; padding: 10px 14px; border: 1px solid #3a4a5c; border-radius: 14px; background: #151e29; color: var(--text); font-size: 32px; font-weight: 700; text-align: center; }
+#tableNumpad { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; width: 100%; max-width: 420px; margin: 16px auto 20px; }
+.table-view-tabs { margin: 14px 0; }
+:root[data-theme="light"] #tableQuestion { border-color: #d8e3ef; background: linear-gradient(145deg,#f8fbff,#edf4fb); color: #1c2837; }
+:root[data-theme="light"] #tableFeedback { color: #a52c37 !important; }
+:root[data-theme="light"] #tableDivisionFacts { color: #176b49; }
+:root[data-theme="light"] #tableAnswer { border-color: #cbd6e3; background: #fff; color: #1c2837; }
+@media (min-width: 761px) {
+  #tableNumpad .num-btn { height: 82px; }
+}
+@media (max-width: 760px) {
+  #tableQuestion { margin: 0 0 4px; padding: 10px 6px; border: 0; background: transparent; font-size: clamp(44px,13vw,58px); }
+  #tableFeedback { margin: 0; }
+  #tableDivisionFacts { min-height: 0; margin-bottom: 6px; font-size: 16px; }
+  #tableNumpad { width: min(100%,390px); gap: 9px; margin: 0 auto; }
+  #tableNumpad .num-btn { height: clamp(62px,17vw,72px); min-height: 56px; font-size: 27px; }
+  #tableNumpad .enter-btn { font-size: 30px; }
+  #tableAnswer { font-size: 32px; }
+}
+
 .app-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
