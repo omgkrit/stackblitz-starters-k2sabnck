@@ -155,7 +155,11 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .sun-window,.theme-toggle { display:none; }
 @media (max-width:760px) {
   .theme-toggle { display:grid; place-items:center; width:36px; height:34px; min-height:34px; margin-left:auto; border:1px solid #ffffff20; border-radius:11px; background:#ffffff0a; color:#f7d56a; font-size:22px; line-height:1; }
-  .theme-toggle.showing-sun { font-size:27px; }
+  .theme-toggle.showing-sun { font-size:22px; }
+  .toggle-sun-icon { display:block; width:25px; height:25px; filter:drop-shadow(0 1px 2px #f7d56a44); }
+  .toggle-moon-icon { display:none; color:currentColor; font-size:23px; line-height:1; }
+  :root[data-theme="light"] .toggle-sun-icon { display:none; }
+  :root[data-theme="light"] .toggle-moon-icon { display:block; }
   .sun-window { display:none !important; }
   .theme-toggle svg { display:none; }
   .theme-moon-icon { display:none; }
