@@ -161,9 +161,8 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .table-view-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,420px); margin:0 auto 12px; }
 .table-view-tabs .tab-btn { display:grid; place-items:center; width:100%; text-align:center; }
 #tableListView { width:100%; max-width:540px; margin-inline:auto; }
-.row { grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr); align-items:center; min-height:48px; padding:8px 16px; border-radius:12px; }
-.row .expr,.row .ans { font-variant-numeric:tabular-nums; }
-.row .eq { text-align:center; }
+.row { display:flex; justify-content:center; align-items:center; gap:10px; min-height:48px; padding:8px 12px; border-radius:12px; white-space:nowrap; }
+.row .expr,.row .eq,.row .ans { flex:0 0 auto; font-variant-numeric:tabular-nums; text-align:center; }
 
 @media (max-width:760px) {
   #multiplySettings .multiplier-setting,
