@@ -56,6 +56,8 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 #numpad,.numpad { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; max-width:420px; margin:0 auto; }
 .num-btn { display:grid; place-items:center; width:100%; height:76px; border:1px solid #424242; border-bottom:4px solid #181818; border-radius:12px; background:linear-gradient(#383838,#252525); box-shadow:0 3px 7px #0005; color:white; font-size:29px; user-select:none; }
 .num-btn:active { transform:scale(.97); filter:brightness(1.18); }
+.num-btn.tap-feedback { animation:key-tap .18s ease-out; }
+@keyframes key-tap { 0% { transform:scale(1); filter:brightness(1); } 45% { transform:scale(.94) translateY(2px); filter:brightness(1.25); } 100% { transform:scale(1); filter:brightness(1); } }
 .delete-btn { background:linear-gradient(#a83d3d,#752626); border-bottom-color:#501818; }
 .enter-btn { background:linear-gradient(#25a965,#147441); border-bottom-color:#0b4d2a; }
 .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:4px 0 0; color:var(--muted); font-size:12px; }

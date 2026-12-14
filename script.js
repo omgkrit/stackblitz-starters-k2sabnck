@@ -132,7 +132,13 @@ const mainTrainer = makeTrainer(
 function bindKeypad(container, trainer, input) {
   container.querySelectorAll(".num-btn").forEach(button => {
     button.type = "button";
-    button.addEventListener("click", () => trainer.append(button.dataset.key));
+    button.addEventListener("click", () => {
+      button.classList.remove("tap-feedback");
+      void button.offsetWidth;
+      button.classList.add("tap-feedback");
+      setTimeout(() => button.classList.remove("tap-feedback"), 180);
+      trainer.append(button.dataset.key);
+    });
   });
   input.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); trainer.submit(); } });
 }
