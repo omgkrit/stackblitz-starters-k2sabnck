@@ -84,6 +84,11 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 
 /* iPhone portrait: compact controls and a keypad sized to the available screen. */
 @media (max-width:760px) {
+  #multiplySettings #ranges label input { position:absolute; width:1px; height:1px; opacity:0; }
+  #multiplySettings #ranges label::before { content:""; display:grid; place-items:center; width:16px; height:16px; flex:0 0 16px; border:1.5px solid #8797aa; border-radius:4px; }
+  #multiplySettings #ranges label:has(input:checked)::before { content:"✓"; border-color:#69a9ef; background:#347fc9; color:#fff; font-size:12px; font-weight:800; line-height:1; }
+  :root[data-theme="light"] #multiplySettings #ranges label::before { border-color:#75869b; }
+  :root[data-theme="light"] #multiplySettings #ranges label:has(input:checked)::before { border-color:#fff; background:#174f84; color:white; }
   html,body { width:100%; height:100%; overflow:hidden; overscroll-behavior:none; }
   body { height:100vh; height:100dvh; min-height:0; background:#101010; }
   .container { display:flex; flex-direction:column; gap:6px; width:100%; max-width:none; height:100%; min-height:0; margin:0; padding:max(5px,env(safe-area-inset-top)) 10px max(6px,env(safe-area-inset-bottom)); overflow:hidden; }
