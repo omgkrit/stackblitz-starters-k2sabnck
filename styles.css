@@ -154,9 +154,9 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 
 .sun-window,.theme-toggle { display:none; }
 @media (max-width:760px) {
-  .theme-toggle { display:grid; place-items:center; width:36px; height:34px; min-height:34px; margin-left:auto; border:1px solid #ffffff20; border-radius:11px; background:#ffffff0a; color:#f7d56a; font-size:22px; line-height:1; }
+  .theme-toggle { display:grid; place-items:center; width:36px; height:34px; min-height:34px; margin-left:auto; padding:0; border:1px solid #ffffff20; border-radius:11px; background:#ffffff0a; color:#f7d56a; font-size:22px; line-height:0; }
   .theme-toggle.showing-sun { font-size:22px; }
-  .theme-toggle svg.toggle-sun-icon { display:block !important; width:24px; height:24px; }
+  .theme-toggle svg.toggle-sun-icon { display:block !important; width:24px; height:24px; margin:auto; }
   .theme-toggle .toggle-moon-icon { display:none; }
   :root[data-theme="light"] .theme-toggle svg.toggle-sun-icon { display:none !important; }
   :root[data-theme="light"] .theme-toggle .toggle-moon-icon { display:block; font-size:23px; line-height:1; }
@@ -175,7 +175,10 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
   #multiplySettings #rangeSummary { font-size:11px; }
   #multiplySettings .range-picker-content { left:auto; right:0; width:min(330px,calc(100vw - 28px)); max-height:min(48dvh,360px); padding:9px; }
   #multiplySettings #ranges { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-  #multiplySettings #ranges label { display:flex; flex-flow:row nowrap; justify-content:flex-start; min-height:36px; gap:6px; padding:5px 8px; font-size:13px; white-space:nowrap; }
+  #multiplySettings #ranges label { display:flex; flex-flow:row nowrap; justify-content:space-between; min-height:38px; gap:8px; padding:5px 10px; font-size:13px; white-space:nowrap; }
+  #multiplySettings #ranges label:not(:has(input:checked)) { color:#d1d9e4; }
+  #multiplySettings #ranges label:not(:has(input:checked)) input { accent-color:#73849a; }
+  #multiplySettings #ranges label { text-align:right; }
   #multiplySettings .custom-range-row { display:grid; grid-template-columns:auto 1fr auto 1fr 38px; align-items:center; justify-items:center; gap:7px; width:100%; white-space:nowrap; }
   #multiplySettings .custom-range-row input { width:100% !important; min-width:0; }
   #multiplySettings #addRangeBtn { width:38px; }
