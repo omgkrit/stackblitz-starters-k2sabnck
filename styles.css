@@ -58,6 +58,8 @@ button { border:0; border-radius:10px; font-weight:700; cursor:pointer; -webkit-
 .num-btn:active { transform:scale(.97); filter:brightness(1.18); }
 .num-btn.tap-feedback { animation:key-tap .18s ease-out; }
 @keyframes key-tap { 0% { filter:brightness(1); box-shadow:0 3px 7px #0005; } 45% { filter:brightness(1.28); box-shadow:0 0 0 2px #ffffff30,0 3px 10px #0006; } 100% { filter:brightness(1); box-shadow:0 3px 7px #0005; } }
+:root[data-theme="light"] .num-btn.tap-feedback { animation:key-tap-light .18s ease-out; }
+@keyframes key-tap-light { 0% { filter:brightness(1); box-shadow:0 3px 8px #22344a16; } 45% { filter:brightness(1.06); box-shadow:0 0 0 2px #347fc966,0 3px 12px #347fc933; } 100% { filter:brightness(1); box-shadow:0 3px 8px #22344a16; } }
 .delete-btn { background:linear-gradient(#a83d3d,#752626); border-bottom-color:#501818; }
 .enter-btn { background:linear-gradient(#25a965,#147441); border-bottom-color:#0b4d2a; }
 .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:4px 0 0; color:var(--muted); font-size:12px; }
